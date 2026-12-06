@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gelen Mesajlar | Yönetim Paneli</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+  <div class="container-fluid">
+    <div class="row">
+
+      <!-- SOL MENÜ -->
+      <nav class="col-md-3 col-lg-2 bg-success min-vh-100 p-3">
+        <h5 class="text-white mb-4">Yönetim Paneli</h5>
+        <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link text-white" href="duyurular.html">Duyurular</a></li>
+          <li class="nav-item"><a class="nav-link text-white-50" href="paketler.html">Paketler</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="mesajlar.html">Gelen Mesajlar</a></li>
+          <li class="nav-item"><a class="nav-link text-white-50" href="icerik.html">Site İçerikleri</a></li>
+          <li class="nav-item mt-4"><a class="nav-link text-white-50" href="../index.html">Siteye Dön</a></li>
+        <li class="nav-item"><a class="nav-link text-white-50" href="giris.html">Çıkış Yap</a></li>
+        </ul>
+      </nav>
+
+      <!-- SAĞ İÇERİK -->
+      <main class="col-md-9 col-lg-10 p-4">
+        <h2 class="mb-4">Gelen Mesajlar</h2>
+        <div id="mesajAlani"></div>
+
+        <!-- E-POSTA YÖNLENDİRME AYARI -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-header bg-white">
+            <h5 class="mb-0">E-posta Yönlendirme</h5>
+          </div>
+          <div class="card-body">
+            <p class="text-muted">
+              İletişim sayfasındaki Şikayet ve Öneri Formu gönderildiğinde, formdaki bilgiler
+              (ad soyad, e-posta, konu, mesaj) aşağıdaki müşteri ilişkileri temsilcisinin adresine
+              e-posta olarak iletilir ve bu listeye kaydedilir.
+            </p>
+            <form id="ayarFormu" class="row g-2">
+              <div class="col-md-8">
+                <label for="temsilciMail" class="form-label">Müşteri Temsilcisi E-postası</label>
+                <input type="email" class="form-control" id="temsilciMail" value="musteri@saglikliyasamplatformu.com" required>
+              </div>
+              <div class="col-md-4 d-flex align-items-end">
+                <button type="submit" class="btn btn-success w-100">Kaydet</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- MESAJ LİSTESİ -->
+        <div class="card shadow-sm">
+          <div class="card-header bg-white">
+            <h5 class="mb-0">Şikayet ve Öneriler</h5>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead>
+                  <tr>
+                    <th>Tarih</th>
+                    <th>Ad Soyad</th>
+                    <th>Konu</th>
+                    <th>Durum</th>
+                    <th>İşlemler</th>
+                  </tr>
+                </thead>
+                <tbody id="mesajListesi">
+                  <tr>
+                    <td>04.12.2026</td>
+                    <td>Ayşe Yılmaz</td>
+                    <td>Randevu saati değişikliği</td>
+                    <td><span class="badge bg-danger">Yeni</span></td>
+                    <td>
+                      <button class="btn btn-sm btn-outline-success goster-btn"
+                        data-bs-toggle="modal" data-bs-target="#mesajModal"
+                        data-ad="Ayşe Yılmaz"
+                        data-mail="ayse.yilmaz@mail.com"
+                        data-konu="Randevu saati değişikliği"
+                        data-icerik="Merhaba, yarınki online görüşmemi akşam 19:00'a alabilir miyiz? İş çıkışı yetişemiyorum.">Görüntüle</button>
+                      <button class="btn btn-sm btn-outline-danger sil-btn">Sil</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>04.12.2026</td>
+                    <td>Mehmet Kara</td>
+                    <td>Ödeme sayfasında hata</td>
+                    <td><span class="badge bg-danger">Yeni</span></td>
+                    <td>
+                      <button class="btn btn-sm btn-outline-success goster-btn"
+                        data-bs-toggle="modal" data-bs-target="#mesajModal"
+                        data-ad="Mehmet Kara"
+                        data-mail="mehmetkara@mail.com"
+                        data-konu="Ödeme sayfasında hata"
+                        data-icerik="Kas kazanımı paketini satın almaya çalışırken ödeme adımında sayfa yenileniyor ve işlem tamamlanmıyor.">Görüntüle</button>
+                      <button class="btn btn-sm btn-outline-danger sil-btn">Sil</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>03.12.2026</td>
+                    <td>Selin Demir</td>
+                    <td>Vegan paket önerisi</td>
+                    <td><span class="badge bg-danger">Yeni</span></td>
+                    <td>
+                      <button class="btn btn-sm btn-outline-success goster-btn"
+                        data-bs-toggle="modal" data-bs-target="#mesajModal"
+                        data-ad="Selin Demir"
+                        data-mail="selin.d@mail.com"
+                        data-konu="Vegan paket önerisi"
+                        data-icerik="Vegan beslenenler için de özel bir paket olsa çok iyi olur. Şu anki listelerde hayvansal ürün çok fazla.">Görüntüle</button>
+                      <button class="btn btn-sm btn-outline-danger sil-btn">Sil</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>01.12.2026</td>
+                    <td>Can Öztürk</td>
+                    <td>Diyetisyenimden memnunum</td>
+                    <td><span class="badge bg-secondary">Okundu</span></td>
+                    <td>
+                      <button class="btn btn-sm btn-outline-success goster-btn"
+                        data-bs-toggle="modal" data-bs-target="#mesajModal"
+                        data-ad="Can Öztürk"
+                        data-mail="canozturk@mail.com"
+                        data-konu="Diyetisyenimden memnunum"
+                        data-icerik="Diyetisyenime çok teşekkür ederim, 2 ayda hedefime ulaştım. Uygulama da çok pratik.">Görüntüle</button>
+                      <button class="btn btn-sm btn-outline-danger sil-btn">Sil</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+
+    </div>
+  </div>
+  <!-- MESAJ DETAY MODALI -->
+  <div class="modal fade" id="mesajModal" tabindex="-1" aria-labelledby="modalKonu" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalKonu"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-1"><strong>Gönderen:</strong> <span id="modalAd"></span></p>
+          <p class="mb-3"><strong>E-posta:</strong> <span id="modalMail"></span></p>
+          <p id="modalIcerik" class="p-3 bg-light rounded"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+          <a href="#" id="modalYanitla" class="btn btn-success">E-posta ile Yanıtla</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+    const liste = document.getElementById('mesajListesi');
+    const mesajAlani = document.getElementById('mesajAlani');
+
+    // ===== 1) E-posta yönlendirme ayarı =====
+    document.getElementById('ayarFormu').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const mail = document.getElementById('temsilciMail').value;
+      mesajAlani.innerHTML = '<div class="alert alert-success">Formlar artık <strong>' + mail + '</strong> adresine yönlendirilecek.</div>';
+    });
+
+    // ===== 2) Tablodaki butonlar =====
+    liste.addEventListener('click', function (e) {
+      const buton = e.target;
+
+      // Görüntüle butonu
+      if (buton.classList.contains('goster-btn')) {
+        // Butonda saklanan bilgileri oku
+        const ad = buton.dataset.ad;
+        const mail = buton.dataset.mail;
+        const konu = buton.dataset.konu;
+        const icerik = buton.dataset.icerik;
+
+        // Modal'ın içini doldur
+        document.getElementById('modalKonu').textContent = konu;
+        document.getElementById('modalAd').textContent = ad;
+        document.getElementById('modalMail').textContent = mail;
+        document.getElementById('modalIcerik').textContent = icerik;
+
+        // Yanıtla butonu: e-posta programını aç
+        document.getElementById('modalYanitla').href = 'mailto:' + mail + '?subject=Re: ' + konu;
+
+        // Durumu "Yeni" → "Okundu" yap
+        const rozet = buton.closest('tr').querySelector('.badge');
+        rozet.textContent = 'Okundu';
+        rozet.className = 'badge bg-secondary';
+      }
+
+      // Sil butonu
+      if (buton.classList.contains('sil-btn')) {
+        if (confirm('Bu mesajı silmek istediğinize emin misiniz?')) {
+          buton.closest('tr').remove();
+        }
+      }
+    });
+  </script>
+</body>
+</html>

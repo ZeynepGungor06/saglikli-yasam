@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+    <!-- ===============================================-->
+    <!--    Document Title-->
+    <!-- ===============================================-->
+    <title>Sağlıklı Yaşam Platformu | Online Diyetisyen</title>
+
+
+    <!-- ===============================================-->
+    <!--    Favicons-->
+    <!-- ===============================================-->
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicons/favicon-16x16.png">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicons/favicon.ico">
+    <link rel="manifest" href="assets/img/favicons/manifest.json">
+    <meta name="msapplication-TileImage" content="assets/img/favicons/mstile-150x150.png">
+    <meta name="theme-color" content="#ffffff">
+
+
+    <!-- ===============================================-->
+    <!--    Stylesheets-->
+    <!-- ===============================================-->
+    <link href="assets/css/theme.css" rel="stylesheet" />
+        <style>
+      /* Fixed navbar, anchor'a gidince başlığın üstünü kapatmasın */
+      section[id] { scroll-margin-top: 80px; }
+
+      /* Paket kartları */
+      .paket-card { border-radius: 20px; transition: transform .3s ease, box-shadow .3s ease; }
+      .paket-card:hover { transform: translateY(-8px); box-shadow: 0 1rem 2rem rgba(25,135,84,.2) !important; }
+      .paket-populer { border: 2px solid #198754 !important; }
+      .paket-ikon {
+        width: 70px; height: 70px; border-radius: 50%;
+        background-color: #f1faea; color: #198754;
+        display: flex; align-items: center; justify-content: center; font-size: 1.8rem;
+      }
+
+      /* Tab butonları yeşil tema */
+      #paketTab .nav-link { color: #198754; border: 1px solid #198754; }
+      #paketTab .nav-link.active { background-color: #198754; color: #fff; }
+
+            /* Paket detay: küçük görseller */
+      .kucuk-gorsel {
+        width: 90px; height: 70px;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 3px solid transparent;
+        cursor: pointer;
+        opacity: .6;
+        transition: opacity .2s, border-color .2s;
+      }
+      .kucuk-gorsel:hover { opacity: 1; }
+      .kucuk-gorsel.aktif { border-color: #198754; opacity: 1; }
+    </style>
+
+  </head>
+
+
+  <body>
+
+    <!-- ===============================================-->
+    <!--    Main Content-->
+    <!-- ===============================================-->
+    <main class="main" id="top">
+      <!-- ============================================-->
+      <!-- NAVBAR BAŞLANGICI -->
+      <nav class="navbar navbar-expand-lg navbar-light fixed-top py-3 d-block" data-navbar-on-scroll="data-navbar-on-scroll">
+        <div class="container"><a class="navbar-brand"href="index.html#about"><span class="fw-bold fs-2 text-success"><i class="fas fa-leaf me-2"></i>Sağlıklı Yaşam</span></a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"> </span></button>
+          <div class="collapse navbar-collapse border-top border-lg-0 mt-4 mt-lg-0" id="navbarSupportedContent">
+          <ul class="navbar-nav ms-auto pt-2 pt-lg-0 font-base">
+
+              <li class="nav-item px-2"><a class="nav-link" href="index.html#about">Hakkımızda</a></li>
+              <li class="nav-item px-2"><a class="nav-link" href="index.html#misyon-vizyon">Misyon-Vizyon</a></li>
+
+              <!-- Paketlerimiz (alt menülü) -->
+              <li class="nav-item px-2 dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="paketlerDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Paketlerimiz</a>
+                <ul class="dropdown-menu border-0 shadow rounded-3 py-2" aria-labelledby="paketlerDropdown" style="background-color: #f1faea;">
+                  <li><a class="dropdown-item py-2" href="index.html#zayiflama">Zayıflama Paketleri</a></li>
+                  <li><a class="dropdown-item py-2" href="index.html#kas">Kas Kazanımı Paketleri</a></li>
+                  <li><a class="dropdown-item py-2" href="paket-detay.html?paket=kocluk">Online Koçluk</a></li><li><hr class="dropdown-divider"></li><li><h6 class="dropdown-header text-success">Koçluk</h6></li><li><a class="dropdown-item py-2" href="#" data-bs-toggle="modal" data-bs-target="#mesajModal">Diyetisyenle Mesajlaş</a></li><li><a class="dropdown-item py-2" href="#" data-bs-toggle="modal" data-bs-target="#gorusmeModal">Online Görüşme Planla</a></li>
+                </ul>
+              </li>
+
+              <!-- Birimlerimiz (alt menülü) -->
+              <li class="nav-item px-2 dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="birimlerDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Birimlerimiz</a>
+                <ul class="dropdown-menu border-0 shadow rounded-3 py-2" aria-labelledby="birimlerDropdown" style="background-color: #f1faea;">
+                  <li><a class="dropdown-item py-2" href="birimlerimiz.html#klinik-beslenme">Klinik Beslenme</a></li>
+                  <li><a class="dropdown-item py-2" href="birimlerimiz.html#sporcu-beslenmesi">Sporcu Beslenmesi</a></li>
+                  <li><a class="dropdown-item py-2" href="birimlerimiz.html#online-kocluk">Online Koçluk</a></li>
+                </ul>
+              </li>
+
+              <li class="nav-item px-2"><a class="nav-link" href="tum-duyurular.html">Duyurular</a></li>
+              <li class="nav-item px-2"><a class="nav-link" href="istatistikler.html">Rakamlarla Biz</a></li>
+              <li class="nav-item px-2"><a class="nav-link" href="index.html#contact">İletişim</a></li>
+            </ul>
+            
+            <!-- Giriş Butonu -->
+            <a class="btn btn-sm btn-outline-success rounded-pill order-1 order-lg-0 ms-lg-4" href="#" data-bs-toggle="modal" data-bs-target="#loginModal">Giriş Yap</a>
+          </div>
+        </div>
+      </nav>
+      <!-- NAVBAR BİTİŞİ ============================================-->
+      <!-- ============================================-->
+      <!-- ============================================-->
+            <!-- ============================================-->
+      <!-- TÜM DUYURULAR BAŞLANGICI -->
+      <section class="py-8">
+        <div class="container">
+
+          <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html" class="text-success">Ana Sayfa</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Tüm Duyurular</li>
+            </ol>
+          </nav>
+
+          <div class="text-center mb-5">
+            <h1 class="fw-bold text-dark">Tüm Duyurular ve <span class="text-success">Kampanyalar</span></h1>
+            <p class="text-muted">Duyurular en yeniden en eskiye doğru sıralanmıştır.</p>
+          </div>
+
+          <!-- Kartlar JavaScript ile buraya eklenecek -->
+          <div class="row g-4" id="duyuruListesi"></div>
+
+        </div>
+      </section>
+      <!-- TÜM DUYURULAR BİTİŞİ ============================================-->
+      <!-- FOOTER BAŞLANGICI (Ders İsteri) -->
+      <section class="py-0 bg-dark" id="footer">
+        
+        <div class="container">
+          <div class="row py-6 justify-content-between">
+            
+            <!-- Logo ve Kısa Tanıtım -->
+            <div class="col-12 col-lg-4 mb-4">
+              <a class="text-decoration-none" href="#">
+                <span class="fw-bold fs-2 text-white"><i class="fas fa-leaf me-2 text-success"></i>Sağlıklı Yaşam</span>
+              </a>
+              <p class="text-light my-4">
+                Geleneksel diyetleri geride bırakan, size özel ve erişilebilir yeni nesil sağlıklı yaşam platformu.
+              </p>
+            </div>
+            
+            <!-- İletişim Bilgileri (Ders İsteri: Açık Adres vb.) -->
+            <div class="col-12 col-sm-6 col-lg-3 mb-4">
+              <h5 class="lh-lg fw-bold text-success mb-4 font-sans-serif">İletişim</h5>
+              <ul class="list-unstyled text-light">
+                <li class="mb-2"><i class="fas fa-map-marker-alt me-2 text-success"></i> Kocaeli Üniversitesi Teknopark, Başiskele / Kocaeli</li>
+                <li class="mb-2"><i class="fas fa-phone-alt me-2 text-success"></i> +90 (555) 123 45 67</li>
+                <li class="mb-2"><i class="fas fa-envelope me-2 text-success"></i> bilgi@saglikliyasamplarformu.com</li>
+              </ul>
+            </div>
+            
+            <!-- Sosyal Medya (Ders İsteri) -->
+            <div class="col-12 col-sm-6 col-lg-3 mb-4">
+              <h5 class="lh-lg fw-bold text-success mb-4 font-sans-serif">Bizi Takip Edin</h5>
+              <div class="d-flex">
+                <a href="#!" class="text-light me-3 fs-3"><i class="fab fa-instagram"></i></a>
+                <a href="#!" class="text-light me-3 fs-3"><i class="fab fa-twitter"></i></a>
+                <a href="#!" class="text-light me-3 fs-3"><i class="fab fa-linkedin"></i></a>
+                <a href="#!" class="text-light fs-3"><i class="fab fa-youtube"></i></a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Alt Telif ve Tasarımcı Bilgisi (Ders İsteri) -->
+        <section class="py-3" style="background-color: #1a1a1a;">
+          <div class="container">
+            <div class="row justify-content-md-between justify-content-center">
+              <div class="col-12 col-md-6 text-center text-md-start">
+                  <p class="fs--1 my-2 text-light">
+                  Tüm Hakları Saklıdır &copy; 2026
+                  <a href="admin-paneli/giris.html" class="text-success ms-2">Yönetici Girişi</a>
+                </p>
+              </div>
+              <div class="col-12 col-md-6 text-center text-md-end">
+                <!-- Tasarımcı Bilgisi -->
+                <p class="fs--1 my-2 text-light">
+                  Tasarım: <span class="fw-bold text-success">Zeynep Güngör</span> (Kocaeli Üniversitesi Bilişim Sistemleri Mühendisliği)
+                  
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </section>
+      <!-- FOOTER BİTİŞİ ============================================-->
+       
+    </main>
+
+    <!-- ============================================-->
+    <!-- KOÇLUK: DİYETİSYENLE MESAJLAŞ MODAL -->
+    <div class="modal fade" id="mesajModal" tabindex="-1" aria-labelledby="mesajModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header border-0 pb-0">
+            <h5 class="modal-title fw-bold text-success" id="mesajModalLabel"><i class="fas fa-comments me-2"></i>Diyetisyenle Mesajlaş</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+          </div>
+          <div class="modal-body">
+            <p class="text-muted small">Size atanan uzman diyetisyeniniz mesajınıza en kısa sürede dönüş yapacaktır.</p>
+            <div class="p-3 rounded mb-3" style="background-color: #f1faea;">
+              <div class="d-flex mb-2">
+                <span class="badge bg-success me-2 align-self-start">Dyt.</span>
+                <div class="bg-white rounded p-2 small shadow-sm">Merhaba! Bu haftaki listenizle ilgili sorunuz var mı?</div>
+              </div>
+            </div>
+            <form>
+              <div class="mb-3">
+                <label for="mesajDiyetisyen" class="form-label fw-bold">Diyetisyen</label>
+                <select class="form-select" id="mesajDiyetisyen">
+                  <option>Dyt. Elif Kaya (Kilo Yönetimi)</option>
+                  <option>Dyt. Mert Demir (Spor Diyetisyeni)</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="mesajMetni" class="form-label fw-bold">Mesajınız</label>
+                <textarea class="form-control" id="mesajMetni" rows="3" placeholder="Sorunuzu yazın..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-success w-100 rounded-pill">Mesajı Gönder</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KOÇLUK: ONLINE GÖRÜŞME PLANLA MODAL -->
+    <div class="modal fade" id="gorusmeModal" tabindex="-1" aria-labelledby="gorusmeModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header border-0 pb-0">
+            <h5 class="modal-title fw-bold text-success" id="gorusmeModalLabel"><i class="fas fa-video me-2"></i>Online Görüşme Planla</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+          </div>
+          <div class="modal-body">
+            <form>
+              <div class="mb-3">
+                <label for="gorusmeDiyetisyen" class="form-label fw-bold">Diyetisyen</label>
+                <select class="form-select" id="gorusmeDiyetisyen">
+                  <option>Dyt. Elif Kaya (Kilo Yönetimi)</option>
+                  <option>Dyt. Mert Demir (Spor Diyetisyeni)</option>
+                </select>
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-6">
+                  <label for="gorusmeTarih" class="form-label fw-bold">Tarih</label>
+                  <input type="date" class="form-control" id="gorusmeTarih" required>
+                </div>
+                <div class="col-6">
+                  <label for="gorusmeSaat" class="form-label fw-bold">Saat</label>
+                  <select class="form-select" id="gorusmeSaat">
+                    <option>10:00</option><option>11:00</option><option>14:00</option><option>16:00</option><option>19:00</option>
+                  </select>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="gorusmeKod" class="form-label fw-bold">Kampanya Kodu (isteğe bağlı)</label>
+                <input type="text" class="form-control" id="gorusmeKod" placeholder="Örn: SAGLIK20">
+              </div>
+              <button type="submit" class="btn btn-success w-100 rounded-pill">Randevu Oluştur</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+        <!-- DUYURU DETAY MODALI (tüm duyurular için tek modal) -->
+    <div class="modal fade" id="duyuruModal" tabindex="-1" aria-labelledby="modalBaslik" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header border-0 pb-0">
+            <div>
+              <span class="badge rounded-pill mb-2" id="modalTur"></span>
+              <h5 class="modal-title fw-bold text-success" id="modalBaslik"></h5>
+              <small class="text-muted" id="modalTarih"></small>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+          </div>
+          <div class="modal-body">
+            <img id="modalGorsel" class="img-fluid rounded mb-3 w-100" style="max-height: 300px; object-fit: cover;" alt="">
+            <p id="modalIcerik"></p>
+            <div id="modalKod"></div>
+            <div id="modalEkler"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- KAYIT OL MODAL -->
+    <div class="modal fade" id="kayitModal" tabindex="-1" aria-labelledby="kayitModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header border-0 pb-0">
+            <h5 class="modal-title fw-bold text-success" id="kayitModalLabel">Kayıt Ol</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+          </div>
+          <div class="modal-body">
+            <div id="kayitMesaj"></div>
+            <form id="kayitFormu">
+              <div class="mb-3">
+                <label for="kAd" class="form-label fw-bold">Ad Soyad</label>
+                <input type="text" class="form-control" id="kAd" required>
+              </div>
+              <div class="mb-3">
+                <label for="kMail" class="form-label fw-bold">E-Posta</label>
+                <input type="email" class="form-control" id="kMail" placeholder="ornek@mail.com" required>
+              </div>
+              <div class="row">
+                <div class="col-6 mb-3">
+                  <label for="kSifre" class="form-label fw-bold">Şifre</label>
+                  <input type="password" class="form-control" id="kSifre" minlength="6" required>
+                </div>
+                <div class="col-6 mb-3">
+                  <label for="kSifre2" class="form-label fw-bold">Şifre Tekrar</label>
+                  <input type="password" class="form-control" id="kSifre2" minlength="6" required>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="kHedef" class="form-label fw-bold">Hedefiniz</label>
+                <select class="form-select" id="kHedef">
+                  <option>Zayıflama</option>
+                  <option>Kas Kazanımı</option>
+                  <option>Sağlıklı Beslenme</option>
+                </select>
+              </div>
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="kOnay" required>
+                <label class="form-check-label small" for="kOnay">Kişisel verilerimin işlenmesine ilişkin aydınlatma metnini okudum ve kabul ediyorum.</label>
+              </div>
+              <button type="submit" class="btn btn-success w-100 rounded-pill">Kayıt Ol</button>
+            </form>
+            <p class="text-center small mt-3 mb-0">Zaten hesabın var mı?
+              <a href="#" class="text-success" data-bs-toggle="modal" data-bs-target="#loginModal">Giriş Yap</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- GİRİŞ YAP MODAL -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+          <div class="modal-header border-0 pb-0">
+            <h5 class="modal-title fw-bold text-success" id="loginModalLabel">Giriş Yap</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+          </div>
+          <div class="modal-body">
+            <form>
+              <div class="mb-3">
+                <label for="loginEmail" class="form-label fw-bold">E-Posta</label>
+                <input type="email" class="form-control" id="loginEmail" placeholder="ornek@mail.com" required>
+              </div>
+              <div class="mb-3">
+                <label for="loginSifre" class="form-label fw-bold">Şifre</label>
+                <input type="password" class="form-control" id="loginSifre" required>
+              </div>
+              <button type="submit" class="btn btn-success w-100 rounded-pill">Giriş Yap</button><p class="text-center small mt-3 mb-0">Hesabın yok mu? <a href="#" class="text-success" data-bs-toggle="modal" data-bs-target="#kayitModal">Kayıt Ol</a></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JavaScripts (Bootstrap SADECE BİR KEZ yüklenmeli) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js"></script>
+    <script src="vendors/is/is.min.js"></script>
+    <script src="assets/js/theme.js"></script><script src="assets/js/kayit.js"></script>
+    <script>
+    // ===== 1) DUYURU LİSTESİ =====
+    // Bilerek karışık sırada yazdık: sıralamayı kod yapacak.
+    const duyurular = [
+      {
+        baslik: 'Online Görüşmelerde %20 İndirim',
+        tarih: '2026-11-25',
+        tur: 'Fırsat',
+        ozet: 'Bu haftaya özel tüm online koçluk paketlerinde geçerli fırsat.',
+        icerik: 'Sadece bu haftaya özel, yeni kayıt olan tüm danışanlarımız online görüşme paketlerinde %20 indirimden faydalanabilir. Kampanya kodunu randevu alırken kullanmayı unutmayın.',
+        kod: 'SAGLIK20',
+        ekler: []
+      },
+      {
+        baslik: 'Platformumuz Yayında!',
+        tarih: '2026-10-18',
+        tur: 'Duyuru',
+        ozet: 'Yeni nesil diyetisyenlik platformumuz hizmetinizde.',
+        icerik: 'Uzman diyetisyenlerimizle online görüşme, kişiye özel beslenme ve spor paketleri artık tek bir platformda. İlk kaydınızı oluşturarak sağlıklı yaşam yolculuğunuza başlayabilirsiniz.',
+        ekler: []
+      },
+      {
+        baslik: 'Yaza Hazırlık Diyet Kampı Başladı!',
+        tarih: '2026-12-01',
+        tur: 'Kampanya',
+        ozet: 'Özel motivasyon grubumuz ve haftalık listelerle yaza formda girin.',
+        icerik: 'Yaza formda girmek isteyenler için 4 haftalık özel motivasyon kampımız başlıyor. Haftalık grup görüşmeleri, özel destek hattı ve sürpriz hediyeler sizi bekliyor.',
+        gorsel: 'salata-tabak.jpg',
+        ekler: [{ dosya: 'Kamp_Programi.pdf', tur: 'pdf' }]
+      },
+      {
+        baslik: 'Bağışıklık Güçlendirici Rehber',
+        tarih: '2026-11-20',
+        tur: 'Duyuru',
+        ozet: 'Mevsim geçişlerinde hastalıklardan korunmak için ücretsiz rehberimiz yayında.',
+        icerik: 'Mevsim geçişlerinde bağışıklığınızı destekleyecek besinler ve günlük rutinlerinizi düzenleyeceğiniz ücretsiz rehberimizi hemen indirebilirsiniz.',
+        ekler: [{ dosya: 'Bagisiklik_Rehberi.pdf', tur: 'pdf' }]
+      },
+            {
+        baslik: 'Kasım Fırsatı: Tüm Paketlerde %30 İndirim',
+        tarih: '2026-11-10',
+        tur: 'Kampanya',
+        ozet: 'Kasım ayına özel tüm paketlerde büyük indirim.',
+        icerik: 'Kasım ayı boyunca satın alınan tüm beslenme, spor ve koçluk paketlerinde %30 indirim uygulanır. Kampanya kodunu ödeme sırasında girmeniz yeterlidir.',
+        kod: 'KASIM30',
+        ekler: []
+      },
+      {
+        baslik: 'Yeni Spor Diyetisyenimiz Katıldı',
+        tarih: '2026-11-28',
+        tur: 'Duyuru',
+        ozet: 'Uzman spor diyetisyenimizden randevu alarak performansınızı artırın.',
+        icerik: 'Profesyonel sporcularla çalışma deneyimine sahip yeni uzmanımız kadromuza katıldı. Antrenman öncesi ve sonrası beslenme stratejileri için hemen randevu alabilirsiniz.',
+        gorsel: 'agirlik.jpg',
+        ekler: [{ dosya: 'Uzman_Ozgecmisi.docx', tur: 'word' }]
+      },
+      {
+        baslik: 'Kış Menüsü Tarifleri Yayında',
+        tarih: '2026-11-02',
+        tur: 'Duyuru',
+        ozet: 'Soğuk havalara özel, sıcak ve doyurucu sağlıklı tarifler.',
+        icerik: 'Diyetisyenlerimizin hazırladığı kış menüsünde çorbalar, sebze yemekleri ve sağlıklı tatlılar sizi bekliyor. Tüm tarifleri ekteki dosyadan indirebilirsiniz.',
+        gorsel: 'meal-prep.jpg',
+        ekler: [{ dosya: 'Kis_Tarifleri.pdf', tur: 'pdf' }]
+      },
+      {
+        baslik: 'Ofis Çalışanlarına Özel Paket',
+        tarih: '2026-11-15',
+        tur: 'Kampanya',
+        ozet: 'Masa başı çalışanları için pratik tarifler ve duruş bozukluğu önerileri.',
+        icerik: 'Bütün gün masa başında oturmaktan kaynaklanan yavaş metabolizma ve duruş bozukluklarını önlemek için hazırladığımız özel beslenme ve esneme paketini inceleyin.',
+        ekler: [{ dosya: 'Ofis_Paketi_Brosuru.docx', tur: 'word' }]
+      }
+    ];
+
+    // ===== 2) TARİHE GÖRE SIRALA (yeniden eskiye) =====
+    duyurular.sort(function (a, b) {
+      return new Date(b.tarih) - new Date(a.tarih);
+    });
+
+    // Tarihi "1 Aralık 2026" şeklinde yazmak için
+    function tarihYaz(tarih) {
+      return new Date(tarih).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    // Türe göre badge rengi
+    function turRengi(tur) {
+      if (tur === 'Kampanya') return 'bg-warning text-dark';
+      if (tur === 'Fırsat') return 'bg-success';
+      return 'bg-info text-dark';
+    }
+
+    // ===== 3) KARTLARI SAYFAYA BAS =====
+    const liste = document.getElementById('duyuruListesi');
+
+    duyurular.forEach(function (d, sira) {
+      const kolon = document.createElement('div');
+      kolon.className = 'col-md-6 col-lg-4';
+      kolon.innerHTML = `
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="badge ${turRengi(d.tur)}">${d.tur}</span>
+              <small class="text-muted">${tarihYaz(d.tarih)}</small>
+            </div>
+            <h5 class="card-title fw-bold">${d.baslik}</h5>
+            <p class="card-text text-muted">${d.ozet}</p>
+            <button type="button" class="btn btn-sm btn-outline-success rounded-pill mt-auto align-self-start detay-btn"
+                    data-sira="${sira}" data-bs-toggle="modal" data-bs-target="#duyuruModal">Detayları Gör</button>
+          </div>
+        </div>`;
+      liste.appendChild(kolon);
+    });
+
+    // ===== 4) "DETAYLARI GÖR"E TIKLANINCA MODAL'I DOLDUR =====
+    liste.addEventListener('click', function (e) {
+      if (!e.target.classList.contains('detay-btn')) return;
+
+      const d = duyurular[Number(e.target.dataset.sira)];
+
+      // Başlık, tarih, tür, içerik
+      document.getElementById('modalBaslik').textContent = d.baslik;
+      document.getElementById('modalTarih').textContent = tarihYaz(d.tarih);
+      document.getElementById('modalIcerik').textContent = d.icerik;
+      const turEtiket = document.getElementById('modalTur');
+      turEtiket.textContent = d.tur;
+      turEtiket.className = 'badge rounded-pill mb-2 ' + turRengi(d.tur);
+
+      // Görsel: varsa göster, yoksa gizle
+      const gorsel = document.getElementById('modalGorsel');
+      if (d.gorsel) {
+        gorsel.src = 'assets/img/gallery/' + d.gorsel;
+        gorsel.alt = d.baslik;
+        gorsel.style.display = 'block';
+      } else {
+        gorsel.style.display = 'none';
+      }
+
+      // Kampanya kodu: varsa göster
+      const kodAlani = document.getElementById('modalKod');
+      if (d.kod) {
+        kodAlani.innerHTML = '<h5 class="text-center p-2 bg-light rounded">KOD: <span class="text-success">' + d.kod + '</span></h5>';
+      } else {
+        kodAlani.innerHTML = '';
+      }
+
+      // Ekli dosyalar: varsa listele
+      const ekAlani = document.getElementById('modalEkler');
+      if (d.ekler.length > 0) {
+        let html = '<div class="p-3 bg-light rounded mt-3"><h6 class="fw-bold">Ekli Dosyalar:</h6>';
+        d.ekler.forEach(function (ek) {
+          let ikon = 'fa-file-pdf text-danger';
+          if (ek.tur === 'word') ikon = 'fa-file-word text-primary';
+          html += '<a href="assets/docs/' + ek.dosya + '" class="d-block text-decoration-none mb-1" download>'
+                + '<i class="fas ' + ikon + ' me-2"></i>' + ek.dosya + '</a>';
+        });
+        html += '</div>';
+        ekAlani.innerHTML = html;
+      } else {
+        ekAlani.innerHTML = '';
+      }
+    });
+  </script>
+  </body>
+</html>

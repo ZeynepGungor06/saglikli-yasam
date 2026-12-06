@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Site İçerikleri | Yönetim Paneli</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+  <div class="container-fluid">
+    <div class="row">
+
+      <!-- SOL MENÜ -->
+      <nav class="col-md-3 col-lg-2 bg-success min-vh-100 p-3">
+        <h5 class="text-white mb-4">Yönetim Paneli</h5>
+        <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link text-white" href="duyurular.html">Duyurular</a></li>
+          <li class="nav-item"><a class="nav-link text-white-50" href="paketler.html">Paketler</a></li>
+          <li class="nav-item"><a class="nav-link text-white-50" href="mesajlar.html">Gelen Mesajlar</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="icerik.html">Site İçerikleri</a></li>
+          <li class="nav-item mt-4"><a class="nav-link text-white-50" href="../index.html">Siteye Dön</a></li>
+          <li class="nav-item"><a class="nav-link text-white-50" href="giris.html">Çıkış Yap</a></li>
+        </ul>
+      </nav>
+
+      <!-- SAĞ İÇERİK -->
+      <main class="col-md-9 col-lg-10 p-4">
+              <h2 class="mb-4">Site İçerikleri</h2>
+        <div id="mesajAlani"></div>
+
+        <div class="card shadow-sm">
+          <div class="card-body">
+
+            <!-- SEKME BAŞLIKLARI -->
+            <ul class="nav nav-tabs mb-4" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#hakkimizda" type="button" role="tab">Hakkımızda</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#misyon" type="button" role="tab">Misyon & Vizyon</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#birimler" type="button" role="tab">Birimlerimiz</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#iletisim" type="button" role="tab">İletişim & Sosyal Medya</button>
+              </li>
+            </ul>
+
+            <!-- SEKME İÇERİKLERİ -->
+            <div class="tab-content">
+
+              <!-- 1) HAKKIMIZDA -->
+              <div class="tab-pane fade show active" id="hakkimizda" role="tabpanel">
+                <form class="icerik-formu" data-bolum="Hakkımızda">
+                  <div class="mb-3">
+                    <label for="hBaslik" class="form-label">Başlık</label>
+                    <input type="text" class="form-control" id="hBaslik" value="Sağlıklı yaşama giden yolu sizin için yeniden tasarladık." required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="hMetin" class="form-label">Metin</label>
+                    <textarea class="form-control" id="hMetin" rows="5" required>Geleneksel ve sıkıcı diyet listelerini geride bırakıyoruz. Yeni nesil sağlık ve diyetisyenlik platformu olarak yoğun temponuzda size en uygun uzmanı buluyor ve 7/24 online destekle yanınızda oluyoruz.</textarea>
+                  </div>
+                  <div class="mb-4">
+                    <label for="hGorsel" class="form-label">Görsel</label>
+                    <input type="file" class="form-control" id="hGorsel" accept="image/*">
+                  </div>
+                  <button type="submit" class="btn btn-success">Kaydet</button>
+                </form>
+              </div>
+
+              <!-- 2) MİSYON & VİZYON -->
+              <div class="tab-pane fade" id="misyon" role="tabpanel">
+                <form class="icerik-formu" data-bolum="Misyon ve Vizyon">
+                  <div class="mb-3">
+                    <label for="mMisyon" class="form-label">Misyonumuz</label>
+                    <textarea class="form-control" id="mMisyon" rows="4" required>Yoğun temponuzda size en uygun uzmanı bulmak ve 7/24 online destekle her adımda yanınızda olmak.</textarea>
+                  </div>
+                  <div class="mb-4">
+                    <label for="mVizyon" class="form-label">Vizyonumuz</label>
+                    <textarea class="form-control" id="mVizyon" rows="4" required>Sadece kilo kontrolü değil; bedensel ve ruhsal iyi oluş halini herkes için erişilebilir, sürdürülebilir ve pratik kılmak.</textarea>
+                  </div>
+                  <button type="submit" class="btn btn-success">Kaydet</button>
+                </form>
+              </div>
+
+              <!-- 3) BİRİMLERİMİZ -->
+              <div class="tab-pane fade" id="birimler" role="tabpanel">
+                <form class="icerik-formu" data-bolum="Birimlerimiz">
+                  <div class="row">
+                    <div class="col-md-4 mb-3">
+                      <label for="b1Ad" class="form-label">1. Birim</label>
+                      <input type="text" class="form-control mb-2" id="b1Ad" value="Klinik Beslenme">
+                      <textarea class="form-control" id="b1Metin" rows="4" aria-label="1. birim açıklaması">Kilo yönetimi ve sağlıklı beslenme alışkanlıkları kazanmak isteyen danışanlar için.</textarea>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                      <label for="b2Ad" class="form-label">2. Birim</label>
+                      <input type="text" class="form-control mb-2" id="b2Ad" value="Sporcu Beslenmesi">
+                      <textarea class="form-control" id="b2Metin" rows="4" aria-label="2. birim açıklaması">Antrenman programına entegre, performans ve kas gelişimi odaklı beslenme.</textarea>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                      <label for="b3Ad" class="form-label">3. Birim</label>
+                      <input type="text" class="form-control mb-2" id="b3Ad" value="Online Koçluk">
+                      <textarea class="form-control" id="b3Metin" rows="4" aria-label="3. birim açıklaması">7/24 mesajlaşma ve online görüşmelerle uzaktan diyetisyen desteği.</textarea>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-success">Kaydet</button>
+                </form>
+              </div>
+
+              <!-- 4) İLETİŞİM & SOSYAL MEDYA -->
+              <div class="tab-pane fade" id="iletisim" role="tabpanel">
+                <form class="icerik-formu" data-bolum="İletişim bilgileri">
+                  <div class="mb-3">
+                    <label for="iAdres" class="form-label">Açık Adres</label>
+                    <input type="text" class="form-control" id="iAdres" value="Kocaeli Üniversitesi Teknopark, Başiskele / Kocaeli" required>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <label for="iTel" class="form-label">Telefon</label>
+                      <input type="tel" class="form-control" id="iTel" value="+90 (555) 123 45 67" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <label for="iMail" class="form-label">E-posta</label>
+                      <input type="email" class="form-control" id="iMail" value="bilgi@saglikliyasamplatformu.com" required>
+                    </div>
+                  </div>
+                  <div class="mb-3">
+                    <label for="iHarita" class="form-label">Google Haritalar Linki</label>
+                    <input type="url" class="form-control" id="iHarita" placeholder="https://www.google.com/maps/embed?pb=...">
+                  </div>
+
+                  <h6 class="mt-4 mb-3">Sosyal Medya</h6>
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <label for="sInstagram" class="form-label">Instagram</label>
+                      <input type="url" class="form-control" id="sInstagram" placeholder="https://instagram.com/...">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <label for="sTwitter" class="form-label">Twitter / X</label>
+                      <input type="url" class="form-control" id="sTwitter" placeholder="https://x.com/...">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <label for="sLinkedin" class="form-label">LinkedIn</label>
+                      <input type="url" class="form-control" id="sLinkedin" placeholder="https://linkedin.com/...">
+                    </div>
+                    <div class="col-md-6 mb-4">
+                      <label for="sYoutube" class="form-label">YouTube</label>
+                      <input type="url" class="form-control" id="sYoutube" placeholder="https://youtube.com/...">
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-success">Kaydet</button>
+                </form>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </main>
+
+    </div>
+  </div>
+  <!-- MESAJ DETAY MODALI -->
+  <div class="modal fade" id="mesajModal" tabindex="-1" aria-labelledby="modalKonu" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalKonu"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-1"><strong>Gönderen:</strong> <span id="modalAd"></span></p>
+          <p class="mb-3"><strong>E-posta:</strong> <span id="modalMail"></span></p>
+          <p id="modalIcerik" class="p-3 bg-light rounded"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+          <a href="#" id="modalYanitla" class="btn btn-success">E-posta ile Yanıtla</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+         <script>
+    const mesajAlani = document.getElementById('mesajAlani');
+
+    // Sayfadaki "icerik-formu" class'ına sahip TÜM formları bul
+    const formlar = document.querySelectorAll('.icerik-formu');
+
+    // Her birine aynı submit event'ini ver
+    formlar.forEach(function (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const bolum = form.dataset.bolum; // "Hakkımızda", "Birimlerimiz" ...
+        mesajAlani.innerHTML = '<div class="alert alert-success">' + bolum + ' bölümü güncellendi.</div>';
+      });
+    });
+  </script>
+</body>
+</html>
